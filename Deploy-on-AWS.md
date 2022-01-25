@@ -1,0 +1,84 @@
+To deploy swapi on an AWS server (EC2 instance), complete the following tasks
+1. Setting up Nginx
+2. Configuring SSH Key for GitHub
+2. Cloning swapi from GitHub
+3. Installing node
+4. Installing swapi modules
+
+# Setting up Nginx
+NGINX acts as a layer (Reverse Proxy Server) between the outside world and swapi. Benefits of having this layer are load balancing, horizontal scalability, TLS termination, etc.
+1. Download nginx signing key to verify installation package
+```
+sudo wget https://nginx.org/keys/nginx_signing.key
+```
+2. [Update ubuntu repository information] - optional
+```
+sudo apt-get update
+```
+3. Add the key in apt
+```
+sudo apt-key add nginx_signing.key
+```
+4. Acquire the ubuntu code name: ubuntu 20.4 -> focal
+```
+lsb_release -a
+```
+5. Add the nginx Open Source source in the apt source
+```
+sudo vim /etc/apt/sources.list.d/nginx.list
+```
+6. Copy paste the following line and replace <CODENAME> by 3.a
+```
+deb https://nginx.org/packages/mainline/ubuntu/ <CODENAME> nginx
+deb-src https://nginx.org/packages/mainline/ubuntu/ <CODENAME> nginx
+```
+7. Update repository index for apt
+```
+sudo apt update
+```
+8. Install nginx
+```
+sudo apt install nginx
+```
+9. Check status of nginx
+```
+sudo systemctl status nginx
+```
+10. [Configure nginx to start on boot] - optional. If it doesn't say "enabled" in the status on Step 9, run this command to enable it
+```
+sudo systemctl enable nginx
+```
+11. Verify that Nginx is up and running
+```
+curl -I 127.0.0.1
+```
+## References
+- [Fastify Recommendations](https://www.fastify.io/docs/latest/Guides/Recommendations/#kubernetes)
+- [Installing NGINX Open Source](https://docs.nginx.com/nginx/admin-guide/installing-nginx/installing-nginx-open-source/?_bt=569896972766&_bk=&_bm=&_bn=g&_bg=134035122191&gclid=Cj0KCQiAubmPBhCyARIsAJWNpiPH9tv6x813PIF8UHtFE9WUjZhWM2I4Kq0aY9kCn1rBybA9l4WAnr0aAvfnEALw_wcB)
+- [Tutorial: Setting Up NGINX and NGINX Plus as a Web Server and Reverse Proxy in AWS](https://www.nginx.com/blog/setting-up-nginx/)
+
+# Configuring SSH Key for GitHub
+Use the same public-private key pairs used by ai servers. The public key of this pair is associated with Evan's GitHub account. In the future it should be in the Querium account. 
+1. Go to ai00 and copy a private key, called "github_rsa" from ~/.ssh
+2. Paste github_rsa under ~/.ssh on the aws server
+3. Make sure the ssh-agent is started
+```
+eval `ssh-agent -s`
+```
+4. Add the private key to ssh-agent
+```
+ssh-add ~/.ssh/github_rsa
+```
+
+# Cloning swapi from GitHub
+1. Just clone it
+```
+git clone git@github.com:QueriumCorp/swapi.git
+```
+
+# Installing NodeJS
+xxx
+
+# Installing swapi modules
+xxx
+
