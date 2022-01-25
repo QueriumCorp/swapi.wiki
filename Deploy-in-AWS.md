@@ -72,21 +72,29 @@ curl -sL https://deb.nodesource.com/setup_16.x -o nodesource_setup.sh
 ```
 sudo bash nodesource_setup.sh
 ```
-4. Install the Node.JS package
+4. [Missing certbot error]
+```
+Error:
+E: The repository 'http://ppa.launchpad.net/certbot/certbot/ubuntu focal Release' does not have a Release file
+Fix:
+sudo apt-add-repository -r ppa:certbot/certbot
+```
+5. Install the Node.JS package
 ```
 sudo apt install nodejs
 ```
-5. Install node and npm
+6. Install node and npm
 ```
 sudo apt install nodejs
 ```
-5. Verify node (v16.13.2) and npm (8.1.2)
+7. Verify node (v16.13.2) and npm (8.1.2)
 ```
 node -v
 npm -v
 ```
 ##
 References
+- [Missing certbot release file](https://stackoverflow.com/questions/60249177/e-the-repository-http-ppa-launchpad-net-certbot-certbot-ubuntu-focal-release)
 - [How To Install Node.js on Ubuntu 20.04](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-20-04)
 - [How To Set Up a Node.js Application for Production on Ubuntu](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-20-04)
 
