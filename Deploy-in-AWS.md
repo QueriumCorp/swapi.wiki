@@ -71,7 +71,15 @@ ssh-add ~/.ssh/github_rsa
 ```
 
 # Cloning swapi from GitHub
-1. Just clone it
+1. Create a directory, called repos
+```
+mkdir /home/ubuntu/repos
+```
+2. Change to the directory
+```
+cd /home/ubuntu/repos
+```
+3. Clone the swapi repo
 ```
 git clone git@github.com:QueriumCorp/swapi.git
 ```
