@@ -53,6 +53,7 @@ sudo systemctl enable nginx
 curl -I 127.0.0.1
 ```
 ## References
+- [Why should I use a Reverse Proxy if Node.js is Production-Ready?](https://web.archive.org/web/20190821102906/https://medium.com/intrinsic/why-should-i-use-a-reverse-proxy-if-node-js-is-production-ready-5a079408b2ca)
 - [Fastify Recommendations](https://www.fastify.io/docs/latest/Guides/Recommendations/#kubernetes)
 - [Installing NGINX Open Source](https://docs.nginx.com/nginx/admin-guide/installing-nginx/installing-nginx-open-source/?_bt=569896972766&_bk=&_bm=&_bn=g&_bg=134035122191&gclid=Cj0KCQiAubmPBhCyARIsAJWNpiPH9tv6x813PIF8UHtFE9WUjZhWM2I4Kq0aY9kCn1rBybA9l4WAnr0aAvfnEALw_wcB)
 - [Tutorial: Setting Up NGINX and NGINX Plus as a Web Server and Reverse Proxy in AWS](https://www.nginx.com/blog/setting-up-nginx/)
@@ -85,11 +86,27 @@ git clone git@github.com:QueriumCorp/swapi.git
 ```
 
 # Installing NodeJS
-xxx
-
+Ubuntu apt package manager doesn't have the latest Node.JS. We have to install the latest Node.JS version via an installation script from NodeSource.
+1. Change into your home directory
+```
+cd ~
+```
+2. Download the installation script. Check [NodeSource Documentation](https://github.com/nodesource/distributions/blob/master/README.md) for available versions.
+```
+curl -sL https://deb.nodesource.com/setup_16.x -o nodesource_setup.sh
+```
+3. Add the [Personal Package Archive](https://help.ubuntu.com/stable/ubuntu-help/addremove-ppa.html.en) (PPA) into you package manager. It will also update your local package cache automatically
+```
+sudo bash nodesource_setup.sh
+```
+4. Install the Node.JS package
+```
+sudo apt install nodejs
+```
 ##
 References
-- [How To Set Up a Node.js Application for Production on Ubuntu](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-node-js-application-for-production-on-ubuntu-16-04)
+- [How To Set Up a Node.js Application for Production on Ubuntu](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-20-04)
+- [Installation of Node.js on Linux](https://www.geeksforgeeks.org/installation-of-node-js-on-linux/)
 
 # Installing swapi modules
 xxx
