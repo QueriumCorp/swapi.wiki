@@ -1,8 +1,8 @@
 To deploy swapi on an AWS server (EC2 instance), complete the following tasks
 1. Setting up Nginx
+1. Installing node and npm
 2. Configuring SSH Key for GitHub
 2. Cloning swapi from GitHub
-3. Installing node
 4. Installing swapi modules
 
 # Setting up Nginx
@@ -58,7 +58,41 @@ curl -I 127.0.0.1
 - [Installing NGINX Open Source](https://docs.nginx.com/nginx/admin-guide/installing-nginx/installing-nginx-open-source/?_bt=569896972766&_bk=&_bm=&_bn=g&_bg=134035122191&gclid=Cj0KCQiAubmPBhCyARIsAJWNpiPH9tv6x813PIF8UHtFE9WUjZhWM2I4Kq0aY9kCn1rBybA9l4WAnr0aAvfnEALw_wcB)
 - [Tutorial: Setting Up NGINX and NGINX Plus as a Web Server and Reverse Proxy in AWS](https://www.nginx.com/blog/setting-up-nginx/)
 
+# Installing NodeJS
+Ubuntu apt package manager doesn't have the latest Node.JS. We have to install the latest Node.JS version via an installation script from NodeSource.
+1. Change into your home directory
+```
+cd ~
+```
+2. Download the installation script. Check [NodeSource Documentation](https://github.com/nodesource/distributions/blob/master/README.md) for available versions.
+```
+curl -sL https://deb.nodesource.com/setup_16.x -o nodesource_setup.sh
+```
+3. Add the [Personal Package Archive](https://help.ubuntu.com/stable/ubuntu-help/addremove-ppa.html.en) (PPA) into you package manager. It will also update your local package cache automatically
+```
+sudo bash nodesource_setup.sh
+```
+4. Install the Node.JS package
+```
+sudo apt install nodejs
+```
+5. Install node and npm
+```
+sudo apt install nodejs
+```
+5. Verify node (v16.13.2) and npm (8.1.2)
+```
+node -v
+npm -v
+```
+##
+References
+- [How To Install Node.js on Ubuntu 20.04](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-20-04)
+- [How To Set Up a Node.js Application for Production on Ubuntu](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-20-04)
+
 # Configuring SSH Key for GitHub
+There are a couple of ways to connect to GitHub using HTTPS and SSH. Here we are going to use SSH, so we don't have to enter credentials every time when we need to push new version.
+
 Use the same public-private key pairs used by ai servers. The public key of this pair is associated with Evan's GitHub account. In the future it should be in the Querium account. 
 1. Go to ai00 and copy a private key, called "github_rsa" from ~/.ssh
 2. Paste github_rsa under ~/.ssh on the aws server
@@ -85,28 +119,7 @@ cd /home/ubuntu/repos
 git clone git@github.com:QueriumCorp/swapi.git
 ```
 
-# Installing NodeJS
-Ubuntu apt package manager doesn't have the latest Node.JS. We have to install the latest Node.JS version via an installation script from NodeSource.
-1. Change into your home directory
-```
-cd ~
-```
-2. Download the installation script. Check [NodeSource Documentation](https://github.com/nodesource/distributions/blob/master/README.md) for available versions.
-```
-curl -sL https://deb.nodesource.com/setup_16.x -o nodesource_setup.sh
-```
-3. Add the [Personal Package Archive](https://help.ubuntu.com/stable/ubuntu-help/addremove-ppa.html.en) (PPA) into you package manager. It will also update your local package cache automatically
-```
-sudo bash nodesource_setup.sh
-```
-4. Install the Node.JS package
-```
-sudo apt install nodejs
-```
-##
-References
-- [How To Set Up a Node.js Application for Production on Ubuntu](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-20-04)
-- [Installation of Node.js on Linux](https://www.geeksforgeeks.org/installation-of-node-js-on-linux/)
+
 
 # Installing swapi modules
 xxx
