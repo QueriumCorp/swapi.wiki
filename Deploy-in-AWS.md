@@ -4,6 +4,7 @@ To deploy swapi on an AWS server (EC2 instance), complete the following tasks
 2. Configuring SSH Key for GitHub
 2. Cloning swapi from GitHub
 4. Installing swapi modules
+5. Install a process manager (PM2) for Node.JS applications
 
 # Setting up Nginx
 NGINX acts as a layer (Reverse Proxy Server) between the outside world and swapi. Benefits of having this layer are load balancing, horizontal scalability, TLS termination, etc.
