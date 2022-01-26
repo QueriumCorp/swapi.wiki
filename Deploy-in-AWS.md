@@ -4,7 +4,7 @@ To deploy swapi on an AWS server (EC2 instance), complete the following tasks
 2. Configuring SSH Key for GitHub
 2. Cloning swapi from GitHub
 4. Installing swapi modules
-5. Install a process manager (PM2) for Node.JS applications
+5. Configure Nginx to swapi
 
 # Setting up Nginx
 NGINX acts as a layer (Reverse Proxy Server) between the outside world and swapi. Benefits of having this layer are load balancing, horizontal scalability, TLS termination, etc.
@@ -128,8 +128,111 @@ cd /home/ubuntu/repos
 git clone git@github.com:QueriumCorp/swapi.git
 ```
 
-
-
 # Installing swapi modules
-xxx
+1. Change into the swapi directory
+```
+cd /home/ubuntu/repos/swapi
+```
+2. Install swapi modules
+```
+npm i
+```
 
+# Configure Nginx to swapi
+1. Create a swapi configuration file
+```
+sudo touch /etc/nginx/sites-available/swapi.conf
+vim /etc/nginx/sites-available/swapi.conf
+```
+1. Add the following settings in swapi.conf
+```
+server {
+	listen 443 ssl;
+
+	root /var/www;
+	index index.html index.htm;
+	keepalive_timeout 70;
+
+	# Your SSL/TLS certificate (chain) and secret key in the PEM format
+	ssl on;
+	ssl_certificate /etc/ssl/star_querium_com.crt;
+	ssl_certificate_key /etc/ssl/star_querium_com.key;
+
+	# A generic best practice baseline for based
+	# on https://ssl-config.mozilla.org/
+	ssl_session_timeout 5m;
+
+	# Specify the protocols that NGINX accepts
+	ssl_protocols SSLv3 TLSv1 TLSv1.1 TLSv1.2;
+	ssl_ciphers "HIGH:!aNULL:!MD5 or HIGH:!aNULL:!MD5:!3DES";
+	ssl_prefer_server_ciphers on;
+
+	# Make site accessible from https://qq-stepwise-api.querium.com
+    server_name qq-stepwise-api.querium.com;
+	location / {
+
+		if ($cors = 'true') {
+			add_header 'Access-Control-Allow-Origin' "*";
+			add_header 'Access-Control-Allow-Credentials' 'true';
+			add_header 'Access-Control-Allow-Methods' 'GET, POST, PUT, DELETE, OPTIONS';
+			add_header 'Access-Control-Allow-Headers' 'Accept,Authorization, Cache-Control, Content-Type,DNT,If-Modified-Since,Keep-Alive,Origin,User-Agent, X-Requested-With';
+			# Required to be able to read Authorization header in frontend
+			#add_header 'Access-Control-Expose-Headers' 'Authorization';
+		}
+			
+		if ($request_method = 'OPTIONS') {
+			#  Tell client that this pre-flight info is valid for 20 days
+			add_header 'Access-Control-Max-Age' 1728000;
+			add_header 'Content-Type' 'text/plain charset=UTF-8';
+			add_header 'Content-Length' 0;
+			return 204;
+		}
+
+		# First attempt to serve request as file, then
+		# as directory, then fall back to index.html
+		# try_files $uri $uri/ /index.html;
+		# Uncomment to enable naxsi on this location
+		# include /etc/nginx/naxsi.rules
+		proxy_set_header Host $host;
+		proxy_set_header X-Real-IP $remote_addr;
+		proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+		proxy_set_header X-Forwarded-Proto $scheme;
+
+		# Fix the “It appears that your reverse proxy set up is broken" error.
+		proxy_pass http://localhost:3000;
+	}
+
+	location /doc/ {
+		alias /usr/share/doc/;
+		autoindex on;
+		allow 127.0.0.1;
+		deny all;
+	}
+}
+
+server {
+    listen 80;
+    server_name qq-stepwise-api.querium.com;
+    rewrite ^/(.*) https://qq-stepwise-api.querium.com/$1 permanent;
+}
+```
+3. Unlink the default configuration
+```
+sudo unlink /etc/nginx/sites-enabled/default
+```
+4. Create a symbolic link in sites-enabled to the swapi.conf
+```
+sudo ln -s /etc/nginx/sites-available/swapi.conf
+/etc/nginx/sites-enabled/swapi.conf
+```
+5. Test the configuration
+```
+sudo service nginx configtest
+```
+6. Restart Nginx
+```
+sudo service nginx restart
+```
+
+## References
+- [Setting Up an Nginx Revers Proxy](https://phoenixnap.com/kb/nginx-reverse-proxy)
