@@ -4,6 +4,7 @@ To deploy swapi on an AWS server (EC2 instance), complete the following tasks
 2. Configuring SSH Key for GitHub
 2. Cloning swapi from GitHub
 4. Installing swapi modules
+4. Setting up PM2
 5. Configure Nginx to swapi
 
 # Setting up Nginx
