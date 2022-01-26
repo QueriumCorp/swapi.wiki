@@ -237,4 +237,5 @@ sudo service nginx restart
 ```
 
 ## References
+- [How To Set Up a Node.js Application for Production on Ubuntu 20.04](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-node-js-application-for-production-on-ubuntu-20-04)
 - [Setting Up an Nginx Revers Proxy](https://phoenixnap.com/kb/nginx-reverse-proxy)
