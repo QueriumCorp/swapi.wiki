@@ -154,7 +154,6 @@ server {
 	keepalive_timeout 70;
 
 	# Your SSL/TLS certificate (chain) and secret key in the PEM format
-	ssl on;
 	ssl_certificate /etc/ssl/star_querium_com.crt;
 	ssl_certificate_key /etc/ssl/star_querium_com.key;
 
@@ -170,7 +169,10 @@ server {
 	# Make site accessible from https://qq-stepwise-api.querium.com
     server_name qq-stepwise-api.querium.com;
 	location / {
-
+		set $cors '';
+		if ($http_origin ~ '^https?://(localhost|qq-stepwise-api\.querium\.com)') {
+			set $cors 'true';
+		}
 		if ($cors = 'true') {
 			add_header 'Access-Control-Allow-Origin' "*";
 			add_header 'Access-Control-Allow-Credentials' 'true';
