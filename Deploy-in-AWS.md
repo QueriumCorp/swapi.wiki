@@ -139,14 +139,108 @@ cd /home/ubuntu/repos/swapi
 npm i
 ```
 
+# Setting up PM2
+"PM2 is a daemon process manager that will help you manage and keep your application online."
+1. Install pm2 globally
+```
+sudo npm i pm2@latest -g
+```
+2. Start, daemonize, and monitor swapi
+```
+cd /home/ubuntu/repos/swapi
+pm2 start server.js
+```
+3. To make sure pm2 starts on boot, generate a startup script to launch pm2
+```
+pm2 startup systemd
+```
+4. Copy/paste the last line generated on the previous step. It should be the following
+```
+sudo env PATH=$PATH:/usr/bin /usr/lib/node_modules/pm2/bin/pm2 startup systemd -u ubuntu --hp /home/ubuntu
+```
+5. Save the pm2 process list and corresponding environments
+```
+pm2 save
+```
+6. Start the service with systemctl
+```
+sudo systemctl start pm2-ubuntu
+```
+7. [If you encounter error on the previous step, reboot EC2]
+```
+sudo reboot
+```
+
+## References
+- [How To Set Up a Node.js Application for Production on Ubuntu 20.04](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-node-js-application-for-production-on-ubuntu-20-04)
+- [PM2 Process Management Quick Start](https://pm2.keymetrics.io/docs/usage/quick-start/)
+
 # Configure Nginx to swapi
 1. Create a swapi configuration file
 ```
 sudo touch /etc/nginx/sites-available/swapi.conf
 vim /etc/nginx/sites-available/swapi.conf
 ```
-1. Add the following settings in swapi.conf
+2. Copy/paste one of the following settings into the configuration depending on Nginx expecting HTTP (listen 80) or HTTPS (listen 443 ssl). If we have a load balancer that handles HTTPS and forwards HTTP, use the setting for HTTP
 ```
+# HTTP configuration - listen on 80
+server {
+	listen 80;
+
+	# Make site accessible from https://qq-stepwise-api.querium.com
+	server_name qq-stepwise-api.querium.com;
+
+	root /var/www;
+	index index.html index.htm;
+	keepalive_timeout 70;
+	
+	location / {
+		set $cors '';
+		if ($http_origin ~ '^https?://(localhost|qq-stepwise-api\.querium\.com)') {
+			set $cors 'true';
+		}
+		if ($cors = 'true') {
+			add_header 'Access-Control-Allow-Origin' "*";
+			add_header 'Access-Control-Allow-Credentials' 'true';
+			add_header 'Access-Control-Allow-Methods' 'GET, POST, PUT, DELETE, OPTIONS';
+			add_header 'Access-Control-Allow-Headers' 'Accept,Authorization, Cache-Control, Content-Type,DNT,If-Modified-Since,Keep-Alive,Origin,User-Agent, X-Requested-With';
+			# Required to be able to read Authorization header in frontend
+			#add_header 'Access-Control-Expose-Headers' 'Authorization';
+		}
+			
+		if ($request_method = 'OPTIONS') {
+			#  Tell client that this pre-flight info is valid for 20 days
+			add_header 'Access-Control-Max-Age' 1728000;
+			add_header 'Content-Type' 'text/plain charset=UTF-8';
+			add_header 'Content-Length' 0;
+			return 204;
+		}
+
+		# First attempt to serve request as file, then
+		# as directory, then fall back to index.html
+		# try_files $uri $uri/ /index.html;
+		# Uncomment to enable naxsi on this location
+		# include /etc/nginx/naxsi.rules
+		proxy_set_header Host $host;
+		proxy_set_header X-Real-IP $remote_addr;
+		proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+		proxy_set_header X-Forwarded-Proto $scheme;
+
+		# Fix the “It appears that your reverse proxy set up is broken" error.
+		proxy_pass http://localhost:3000;
+	}
+
+	location /doc/ {
+		alias /usr/share/doc/;
+		autoindex on;
+		allow 127.0.0.1;
+		deny all;
+	}
+}
+```
+
+```
+# HTTPS configuration - listen on 443 or ssl
 server {
 	listen 443 ssl;
 
