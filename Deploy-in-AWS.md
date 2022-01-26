@@ -128,6 +128,12 @@ cd /home/ubuntu/repos
 ```
 git clone git@github.com:QueriumCorp/swapi.git
 ```
+4. [Optional] If git fails with permission error, SSH agent may be missing the key to GitHub. Run the following commands
+```
+eval "$(ssh-agent -s)" <- start the agent
+ssh-add -l -E sha256 <- list the keys 
+ssh-add ~/.ssh/github_rsa <- add the gitHub key. More info.
+```
 
 # Installing swapi modules
 1. Change into the swapi directory
