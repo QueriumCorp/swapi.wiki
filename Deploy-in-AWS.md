@@ -13,7 +13,7 @@ NGINX acts as a layer (Reverse Proxy Server) between the outside world and swapi
 ```
 sudo wget https://nginx.org/keys/nginx_signing.key
 ```
-2. [Update ubuntu repository information] - optional
+2. [Optional] Update ubuntu repository information
 ```
 sudo apt-get update
 ```
@@ -46,7 +46,7 @@ sudo apt install nginx
 ```
 sudo systemctl status nginx
 ```
-10. [Configure nginx to start on boot] - optional. If it doesn't say "enabled" in the status on Step 9, run this command to enable it
+10. [Optional] Configure nginx to start on boot. If it doesn't say "enabled" in the status on Step 9, run this command to enable it
 ```
 sudo systemctl enable nginx
 ```
@@ -74,7 +74,7 @@ curl -sL https://deb.nodesource.com/setup_16.x -o nodesource_setup.sh
 ```
 sudo bash nodesource_setup.sh
 ```
-4. [Missing certbot error]
+4. [Optional] Missing certbot error
 ```
 Error:
 E: The repository 'http://ppa.launchpad.net/certbot/certbot/ubuntu focal Release' does not have a Release file
@@ -128,11 +128,11 @@ cd /home/ubuntu/repos
 ```
 git clone git@github.com:QueriumCorp/swapi.git
 ```
-4. [Optional] If git fails with permission error, SSH agent may be missing the key to GitHub. Run the following commands
+4. [Optional] If git fails with permission error, SSH agent may be missing the key to GitHub. The following commands could help
 ```
 eval "$(ssh-agent -s)" <- start the agent
 ssh-add -l -E sha256 <- list the keys 
-ssh-add ~/.ssh/github_rsa <- add the gitHub key. More info.
+ssh-add ~/.ssh/github_rsa <- add the gitHub key. More info can be found in Section "Configuring SSH Key for GitHub".
 ```
 
 # Installing swapi modules
@@ -172,7 +172,7 @@ pm2 save
 ```
 sudo systemctl start pm2-ubuntu
 ```
-7. [If you encounter error on the previous step, reboot EC2]
+7. [Optional] If you encounter error on the previous step, reboot EC2
 ```
 sudo reboot
 ```
