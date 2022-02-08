@@ -18,6 +18,14 @@ The following is an example of .env file:
 SWSERVER='https://stepwise.querium.com/webMathematica/api/'
 AISERVERS='[{"name":"ai04","url":"https://stepwiseai04.querium.com/webMathematica/api/","power":1},{"name":"ai02","url":"https://stepwiseai02.querium.com/webMathematica/api/","power":1}]'
 ```
+4. Find the id of swapi in the process manager. swapi is listed as "server". Most cases, it should be `0`
+```
+pm2 status
+```
+5. Restart the service
+```
+pm2 restart 0
+```
 
 NOTE
 In any of the following scenarios, swapi uses an Ai server specified by `SWSERVER`:
