@@ -1,6 +1,5 @@
-Follow this instruction if swapi is running on a code based that is prior to git commit 0c2fcefa7033c8c615dda46fc7043a296b203d88 (load balancing).
+Follow this instruction if swapi is running on a code based that is prior to git commit 0c2fcefa7033c8c615dda46fc7043a296b203d88. It means no load balancing.
 
-# Configuring Ai servers
 1. Login to swapi server on AWS
 ```
 ssh swapiHostName
