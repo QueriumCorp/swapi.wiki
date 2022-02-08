@@ -1,4 +1,3 @@
-# Load Balancing
 We can distribute swapi requests among available Ai servers to improve throughput. This feature is available at git commit 0c2fcefa7033c8c615dda46fc7043a296b203d88 (git branch: multiAiServers).
 
 # Configuring Ai servers
