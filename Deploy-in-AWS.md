@@ -181,6 +181,30 @@ sudo reboot
 - [How To Set Up a Node.js Application for Production on Ubuntu 20.04](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-node-js-application-for-production-on-ubuntu-20-04)
 - [PM2 Process Management Quick Start](https://pm2.keymetrics.io/docs/usage/quick-start/)
 
+# Logrotate
+The swapi log file is located at /home/ubuntu/.pm2/logs/swapi_log.json. To make sure the log does get too big, manage it by the logrotate service:
+1. Create a logrotate file
+```
+sudo vim /etc/logrotate.d/swapi
+```
+2. Define a setting as show below
+```
+# logrotate file for /home/ubuntu/.pm2/logs/swapi_log.json
+/home/ubuntu/.pm2/logs/swapi_log.json {
+    weekly
+    rotate 4
+    compress
+    delaycompress
+}
+```
+3. Test the setting
+```
+logrotate -d /etc/logrotate.d/swapi
+```
+
+## Reference
+- [More about logrotate](https://www.tecmint.com/install-logrotate-to-manage-log-rotation-in-linux/)
+
 # Configure Nginx to swapi
 1. Create a swapi configuration file
 ```
