@@ -155,6 +155,12 @@ sudo npm i pm2@latest -g
 ```
 cd /home/ubuntu/repos/swapi
 pm2 start server.js
+
+// Find the service ID
+pm2 list
+
+// Restart the service
+pm2 restart <id|name>
 ```
 3. To make sure pm2 starts on boot, generate a startup script to launch pm2
 ```
