@@ -4,8 +4,11 @@ The legacy version of plugins/validAppKey.js that is running on swapiproduction 
 
 `    const validAppKeys = ["FOO", "BAR", "BAZ"];`
 
-If you change the list of appKeys you'll need to restart the service.
+Whether you change the list of appKeys via the .env file, or by modifying validAppKey.js, you'll need to restart the service for the change to take effect.
 
 ```
 pm2 restart server
 ```
+
+You can invalidate appKeys by removing them from the list of valid app keys and restarting the service.
+
