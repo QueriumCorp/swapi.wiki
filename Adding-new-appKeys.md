@@ -5,3 +5,7 @@ The legacy version of plugins/validAppKey.js that is running on swapiproduction 
 `    const validAppKeys = ["FOO", "BAR", "BAZ"];`
 
 If you change the list of appKeys you'll need to restart the service.
+
+```
+pm2 restart
+```
