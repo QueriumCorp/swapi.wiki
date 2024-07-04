@@ -1,0 +1,1 @@
+You can add a new appKey for a new licensee to the environment in the .env file.  The list of valid appKey values is in the environment variable
